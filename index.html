@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Optimization -->
+  <title>Destune | 나만을 위한 음악 감성 큐레이션</title>
+  <meta name="description" content="사용자의 현재 감정과 감상 상황에 맞는 음악을 실시간으로 분석하고 추천해주는 개인 맞춤형 음악 큐레이션 및 소셜 플레이리스트 서비스, Destune">
+  <meta name="keywords" content="Destune, 음악 추천, 감정 음악, 상황별 음악, 플레이리스트 공유, 소셜 음악 서비스, AI 음악 큐레이션, 신곡 추천">
+  <meta name="author" content="Destune Team">
+  <meta property="og:title" content="Destune - 감정 맞춤형 음악 서비스">
+  <meta property="og:description" content="지금 감정과 상황을 입력하고, 당신만을 위한 독특한 감성 플레이리스트를 만나보세요.">
+  <meta property="og:type" content="website">
+
+  <!-- Premium Font & CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!-- 1. WELCOME SCREEN (Login & Signup) -->
+  <!-- ========================================== -->
+  <main id="welcome-screen" class="screen active">
+    <div class="glass-box">
+      <div class="brand-header">
+        <div class="logo-container">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+          </svg>
+        </div>
+        <h1 class="brand-name">Destune</h1>
+        <p class="brand-tagline">Find the music that fits your soul</p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" autocomplete="on">
+        <div class="form-group">
+          <label for="login-id">아이디</label>
+          <div class="input-container">
+            <input type="text" id="login-id" placeholder="아이디를 입력하세요" required>
+            <span class="input-icon">👤</span>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="login-pw">비밀번호</label>
+          <div class="input-container">
+            <input type="password" id="login-pw" placeholder="비밀번호를 입력하세요" required>
+            <span class="input-icon">🔒</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btn-login">로그인</button>
+        
+        <div class="form-footer">
+          계정이 없으신가요? <button class="btn-link" id="toggle-to-signup">회원가입</button>
+        </div>
+      </form>
+
+      <!-- Signup Form (Hidden by default) -->
+      <form id="signup-form" style="display: none;" autocomplete="off">
+        <div class="form-group">
+          <label for="signup-email">이메일 주소</label>
+          <div class="input-container">
+            <input type="email" id="signup-email" placeholder="email@example.com" required>
+            <span class="input-icon">✉️</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="signup-id">아이디</label>
+          <div class="input-container">
+            <input type="text" id="signup-id" placeholder="5자 이상 입력" required>
+            <span class="input-icon">👤</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="signup-pw">비밀번호</label>
+          <div class="input-container">
+            <input type="password" id="signup-pw" placeholder="비밀번호 입력" required>
+            <span class="input-icon">🔒</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="signup-pw-confirm">비밀번호 확인</label>
+          <div class="input-container">
+            <input type="password" id="signup-pw-confirm" placeholder="비밀번호 재입력" required>
+            <span class="input-icon">🔄</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>프로필 아바타 선택 (선택 사항)</label>
+          <div class="avatar-selector">
+            <div class="avatar-option selected">🎧</div>
+            <div class="avatar-option">🎹</div>
+            <div class="avatar-option">🎸</div>
+            <div class="avatar-option">🎙️</div>
+            <div class="avatar-option">🎵</div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btn-register">회원가입 완료</button>
+
+        <div class="form-footer">
+          이미 계정이 있으신가요? <button class="btn-link" id="toggle-to-login">로그인</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+
+  <!-- ========================================== -->
+  <!-- 2. MUSIC TASTE SURVEY SCREEN -->
+  <!-- ========================================== -->
+  <main id="survey-screen" class="screen">
+    <div class="glass-box survey-container">
+      <div class="survey-progress-bar">
+        <div class="survey-progress-fill"></div>
+      </div>
+
+      <!-- Step 1: Basic Info -->
+      <section class="survey-step active" id="survey-step-1">
+        <h2>기본 정보 입력</h2>
+        <p class="step-desc">맞춤형 연령대별 음악 동향을 반영하기 위해 사용됩니다.</p>
+        
+        <div class="form-group">
+          <label for="survey-age">연령대</label>
+          <div class="input-container">
+            <select id="survey-age" style="width:100%; padding:14px 16px; background:rgba(255,255,255,0.04); border:1px solid var(--border-glass); border-radius:12px; outline:none; color:inherit;">
+              <option value="" disabled selected>연령대를 선택하세요</option>
+              <option value="10">10대 (Teenagers)</option>
+              <option value="20">20대 (Young Adults)</option>
+              <option value="30">30대 (Adults)</option>
+              <option value="40">40대 이상</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="survey-gender">성별 (선택 사항)</label>
+          <div class="input-container">
+            <select id="survey-gender" style="width:100%; padding:14px 16px; background:rgba(255,255,255,0.04); border:1px solid var(--border-glass); border-radius:12px; outline:none; color:inherit;">
+              <option value="" disabled selected>선택 안 함</option>
+              <option value="male">남성</option>
+              <option value="female">여성</option>
+              <option value="other">기타</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2: Preferred Genre Selection -->
+      <section class="survey-step" id="survey-step-2">
+        <h2>선호 장르 선택</h2>
+        <p class="step-desc">자주 듣거나 선호하는 장르를 모두 선택하세요.</p>
+        
+        <div class="genre-grid">
+          <div class="genre-card" data-genre="K-pop"><span class="genre-icon">💖</span><span class="genre-name">K-pop</span></div>
+          <div class="genre-card" data-genre="Pop"><span class="genre-icon">🌌</span><span class="genre-name">Pop</span></div>
+          <div class="genre-card" data-genre="Indie"><span class="genre-icon">🍀</span><span class="genre-name">Indie</span></div>
+          <div class="genre-card" data-genre="Jazz"><span class="genre-icon">🎷</span><span class="genre-name">Jazz</span></div>
+          <div class="genre-card" data-genre="Classical"><span class="genre-icon">🎻</span><span class="genre-name">Classical</span></div>
+          <div class="genre-card" data-genre="J-pop"><span class="genre-icon">🇯🇵</span><span class="genre-name">J-pop</span></div>
+          <div class="genre-card" data-genre="Rock"><span class="genre-icon">🎸</span><span class="genre-name">Rock</span></div>
+          <div class="genre-card" data-genre="Hip-hop"><span class="genre-icon">🎤</span><span class="genre-name">Hip-hop</span></div>
+          <div class="genre-card" data-genre="R&B"><span class="genre-icon">🍷</span><span class="genre-name">R&B</span></div>
+        </div>
+      </section>
+
+      <!-- Step 3: Preferred Artist Input -->
+      <section class="survey-step" id="survey-step-3">
+        <h2>선호 아티스트 검색 및 입력</h2>
+        <p class="step-desc">좋아하는 아티스트를 검색하고 리스트에 추가해 보세요.</p>
+        
+        <div class="artist-search-wrapper">
+          <input type="text" id="artist-search" class="artist-search-input" placeholder="아티스트 이름을 검색해 보세요 (예: IU, NewJeans, BTS...)">
+          <span class="search-icon">🔍</span>
+          <div id="search-results" class="search-results"></div>
+        </div>
+
+        <div class="form-group">
+          <label>선택한 아티스트 목록</label>
+          <div class="selected-artists-container" id="selected-artists"></div>
+        </div>
+      </section>
+
+      <!-- Step 4: Mood Preference Selection -->
+      <section class="survey-step" id="survey-step-4">
+        <h2>음악 분위기 선호도 선택</h2>
+        <p class="step-desc">현재 내면에 가득 찬 분위기나 감상 상태를 가장 잘 대변하는 것을 골라주세요.</p>
+        
+        <div class="mood-grid">
+          <div class="mood-card" data-mood="Calm">
+            <span class="mood-emoji">🌊</span>
+            <div class="mood-title">차분한 음악</div>
+            <div class="mood-desc">마음의 안정을 주는 편안한 멜로디</div>
+          </div>
+          <div class="mood-card" data-mood="Emotional">
+            <span class="mood-emoji">🍂</span>
+            <div class="mood-title">감성적인 음악</div>
+            <div class="mood-desc">센치한 무드를 살리는 멜로디</div>
+          </div>
+          <div class="mood-card" data-mood="Exciting">
+            <span class="mood-emoji">⚡</span>
+            <div class="mood-title">신나는 음악</div>
+            <div class="mood-desc">몸을 들썩이게 만드는 경쾌한 비트</div>
+          </div>
+          <div class="mood-card" data-mood="Sad">
+            <span class="mood-emoji">🌧️</span>
+            <div class="mood-title">슬픈 음악</div>
+            <div class="mood-desc">마음을 어루만지는 애틋한 선율</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Survey Navigation -->
+      <div class="survey-navigation">
+        <button class="btn btn-secondary" id="survey-prev" style="width: auto;">이전</button>
+        <button class="btn btn-primary" id="survey-next" style="width: auto;">다음 &rarr;</button>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ========================================== -->
+  <!-- 3. ANALYZING / COMPUTING TRANSITION SCREEN -->
+  <!-- ========================================== -->
+  <main id="analyzing-screen" class="screen">
+    <div class="loader-container">
+      <div class="radar">
+        <div class="radar-pulse"></div>
+        <span class="radar-text font-outfit">🎧</span>
+      </div>
+      <h2 class="loading-title">음악 감성 프로필 생성 중</h2>
+      <p id="loading-status" class="loading-status">분석 시작하는 중...</p>
+    </div>
+  </main>
+
+
+  <!-- ========================================== -->
+  <!-- 4. DASHBOARD & SPA TAB LAYOUT -->
+  <!-- ========================================== -->
+  <main id="dashboard-screen" class="screen">
+    
+    <!-- Sidebar navigation -->
+    <aside class="sidebar">
+      <a href="#" class="sidebar-logo">
+        <div class="sidebar-logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+          </svg>
+        </div>
+        <span class="sidebar-logo-text">Destune</span>
+      </a>
+
+      <nav style="flex:1;">
+        <ul class="menu-list">
+          <li class="menu-item">
+            <a href="#" class="menu-link active" data-tab="home" id="menu-home">
+              <span class="menu-icon">🏠</span> <span>홈 추천</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="#" class="menu-link" data-tab="explore" id="menu-explore">
+              <span class="menu-icon">🔍</span> <span>음악 탐색</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="#" class="menu-link" data-tab="matching" id="menu-matching">
+              <span class="menu-icon">🤝</span> <span>취향 매칭</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="#" class="menu-link" data-tab="library" id="menu-library">
+              <span class="menu-icon">📚</span> <span>라이브러리</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar profile footer -->
+      <div class="sidebar-profile">
+        <div class="sidebar-profile-avatar">👤</div>
+        <div class="sidebar-profile-info">
+          <div class="sidebar-profile-name">사용자명</div>
+        </div>
+        <button class="sidebar-profile-btn" id="sidebar-logout" title="로그아웃">🚪</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-container">
+
+      <!-- ========================================== -->
+      <!-- TAB: HOME / MUSIC RECOMMENDATION -->
+      <!-- ========================================== -->
+      <div class="dashboard-tab active" id="home-tab">
+        <header class="tab-header">
+          <div>
+            <h1 id="tab-home-title">감정 매칭 추천</h1>
+            <p>회원님의 음악 취향과 상황을 바탕으로 맞춤 큐레이션합니다.</p>
+          </div>
+          
+          <!-- Quick Emotion Toggles (Happy, Sad, Focus, Flutter) -->
+          <div class="dashboard-controls">
+            <button class="control-pill active" data-emotion="all">전체</button>
+            <button class="control-pill" data-emotion="행복">행복 😊</button>
+            <button class="control-pill" data-emotion="우울">우울 🌧️</button>
+            <button class="control-pill" data-emotion="집중">집중 ✍️</button>
+            <button class="control-pill" data-emotion="설렘">설렘 💕</button>
+          </div>
+        </header>
+
+        <!-- Emotion & Time Dynamic Hero Banner -->
+        <section class="hero-banner">
+          <div class="hero-banner-content">
+            <div class="hero-pill" id="banner-pill"><span>🕒</span> 로딩 중...</div>
+            <h2 class="hero-title" id="banner-title">오늘의 뮤직 테라피</h2>
+            <p class="hero-desc" id="banner-desc">현재 분석된 정보가 표시됩니다.</p>
+          </div>
+          <div class="hero-visualizer">
+            <div class="vis-bar"></div>
+            <div class="vis-bar"></div>
+            <div class="vis-bar"></div>
+            <div class="vis-bar"></div>
+            <div class="vis-bar"></div>
+          </div>
+        </section>
+
+        <!-- Recommended Songs Grid/Row -->
+        <section class="dashboard-section">
+          <h3 class="section-title">오늘의 추천 트랙 10선 <span style="font-size:12px; font-weight:normal; color:var(--text-secondary)">플레이하려면 클릭하세요</span></h3>
+          <div class="song-list" id="home-song-list"></div>
+        </section>
+
+        <!-- Recommended Artists -->
+        <section class="dashboard-section">
+          <h3 class="section-title">회원님이 좋아할 아티스트</h3>
+          <div class="artist-grid" id="home-artist-grid"></div>
+        </section>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB: EXPLORE / SEARCH -->
+      <!-- ========================================== -->
+      <div class="dashboard-tab" id="explore-tab">
+        <header class="tab-header">
+          <div>
+            <h1>음악 라이브러리 탐색</h1>
+            <p>다양한 장르와 감성에 맞는 모든 트랙들을 탐색해 보세요.</p>
+          </div>
+        </header>
+
+        <section class="dashboard-section" style="margin-bottom:24px;">
+          <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:24px;">
+            <input type="text" id="explore-search" placeholder="곡명 또는 아티스트명으로 검색..." style="flex:1; min-width:260px; padding:12px 20px; background:rgba(255,255,255,0.04); border:1px solid var(--border-glass); border-radius:12px; outline:none;">
+            
+            <select id="explore-filter-genre" style="padding:12px; background:rgba(255,255,255,0.04); border:1px solid var(--border-glass); border-radius:12px; outline:none; color:inherit;">
+              <option value="all">모든 장르</option>
+              <option value="K-pop">K-pop</option>
+              <option value="Pop">Pop</option>
+              <option value="Indie">Indie</option>
+              <option value="Jazz">Jazz</option>
+              <option value="Classical">Classical</option>
+              <option value="J-pop">J-pop</option>
+              <option value="Rock">Rock</option>
+              <option value="Hip-hop">Hip-hop</option>
+              <option value="R&B">R&B</option>
+            </select>
+
+            <select id="explore-filter-mood" style="padding:12px; background:rgba(255,255,255,0.04); border:1px solid var(--border-glass); border-radius:12px; outline:none; color:inherit;">
+              <option value="all">모든 분위기</option>
+              <option value="Calm">차분한 분위기</option>
+              <option value="Emotional">감성적인 분위기</option>
+              <option value="Exciting">신나는 분위기</option>
+              <option value="Sad">슬픈 분위기</option>
+              <option value="Focused">집중하기 좋은 분위기</option>
+            </select>
+          </div>
+
+          <div class="song-list" id="explore-results"></div>
+        </section>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB: MATCHING / SOCIAL -->
+      <!-- ========================================== -->
+      <div class="dashboard-tab" id="matching-tab">
+        <header class="tab-header">
+          <div>
+            <h1>취향 저격 사용자 매칭</h1>
+            <p>나와 선호 장르/아티스트 유사도가 높은 사용자를 추천하고 플레이리스트를 주고받습니다.</p>
+          </div>
+        </header>
+
+        <section class="matching-container">
+          <!-- Left side user list -->
+          <div class="matching-list" id="matching-users-list"></div>
+          
+          <!-- Right side detail / chat -->
+          <div class="matching-detail" id="matching-detail-view"></div>
+        </section>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB: LIBRARY / PLAYLISTS & FAVORITES -->
+      <!-- ========================================== -->
+      <div class="dashboard-tab" id="library-tab">
+        
+        <!-- SPA view: Library Main -->
+        <div id="library-main-view">
+          <header class="tab-header">
+            <div>
+              <h1>마이 라이브러리</h1>
+              <p>직접 편집한 플레이리스트, 즐겨찾기 보관함 및 이전 매칭 기록들을 관리합니다.</p>
+            </div>
+          </header>
+
+          <section class="dashboard-section">
+            <h3 class="section-title">나의 플레이리스트</h3>
+            <div class="playlist-grid" id="lib-custom-playlists"></div>
+          </section>
+
+          <section class="dashboard-section">
+            <h3 class="section-title">좋아요한 음악 보관함</h3>
+            <div class="song-list" id="lib-fav-songs"></div>
+          </section>
+
+          <section class="dashboard-section">
+            <h3 class="section-title">구독 중인 아티스트</h3>
+            <div class="artist-grid" id="lib-fav-artists"></div>
+          </section>
+        </div>
+
+        <!-- SPA view: Playlist Detail Overlay -->
+        <div id="playlist-detail-view" class="detail-view"></div>
+
+      </div>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- PERSISTENT FOOTER MUSIC PLAYER BAR -->
+    <!-- ========================================== -->
+    <footer class="player-bar">
+      
+      <!-- Left: Track info -->
+      <div class="player-track-info">
+        <div class="player-art" id="player-art-disc">💿</div>
+        <div class="player-meta">
+          <div class="player-title" id="player-song-title">노래를 선택하세요</div>
+          <div class="player-artist" id="player-song-artist">선택된 곡 없음</div>
+        </div>
+      </div>
+
+      <!-- Center: Controls and timeline -->
+      <div class="player-controls-container">
+        <div class="player-buttons">
+          <button class="player-control-btn prev" id="player-prev-btn" title="이전 곡">
+            <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          </button>
+          
+          <button class="player-control-btn play-pause" id="player-play-btn" title="재생/일시정지">
+            <svg viewBox="0 0 24 24"><path id="player-play-btn-icon" d="M8 5v14l11-7z"/></svg>
+          </button>
+
+          <button class="player-control-btn stop" id="player-stop-btn" title="정지">
+            <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+          </button>
+          
+          <button class="player-control-btn next" id="player-next-btn" title="다음 곡">
+            <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+        </div>
+
+        <div class="player-timeline-wrapper">
+          <span class="time-label" id="player-current-time">0:00</span>
+          <div class="slider-container" id="player-progress-container">
+            <div class="slider-fill" id="player-progress-fill">
+              <div class="slider-thumb"></div>
+            </div>
+          </div>
+          <span class="time-label" id="player-duration">0:00</span>
+        </div>
+      </div>
+
+      <!-- Right: Volume controls -->
+      <div class="player-volume-container">
+        <span style="font-size:14px; color:var(--text-secondary);">🔊</span>
+        <input type="range" id="player-vol-slider" class="player-volume-slider" min="0" max="0.8" step="0.05" value="0.3">
+      </div>
+
+    </footer>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODALS OVERLAYS -->
+  <!-- ========================================== -->
+
+  <!-- Modal 1: Playlist Create/Edit modal -->
+  <div class="modal" id="playlist-create-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">새 플레이리스트 생성</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      
+      <form id="playlist-create-form">
+        <input type="hidden" id="playlist-edit-id">
+        <div class="form-group">
+          <label for="playlist-title-input">플레이리스트 명</label>
+          <div class="input-container">
+            <input type="text" id="playlist-title-input" placeholder="플레이리스트 이름을 입력하세요" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="playlist-desc-input">설명 (선택 사항)</label>
+          <div class="input-container">
+            <textarea id="playlist-desc-input" rows="3" placeholder="플레이리스트에 대한 간단한 설명을 써주세요" style="width:100%; padding:12px; background:rgba(255,255,255,0.04); border:1px solid var(--border-glass); border-radius:12px; outline:none; color:inherit; resize:none; font-family:inherit;"></textarea>
+          </div>
+        </div>
+
+        <div class="form-group" style="display:flex; align-items:center; gap:12px;">
+          <input type="checkbox" id="playlist-public-input" style="width:18px; height:18px; cursor:pointer;">
+          <label for="playlist-public-input" style="margin-bottom:0; cursor:pointer;">다른 사용자들에게 플레이리스트 공개</label>
+        </div>
+
+        <div style="display:flex; gap:16px; margin-top:32px;">
+          <button type="button" class="btn btn-secondary" id="playlist-create-cancel">취소</button>
+          <button type="submit" class="btn btn-primary" id="playlist-create-submit">만들기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Add track to playlist modal / shared playlists -->
+  <div class="modal" id="playlist-add-modal">
+    <div class="modal-content" style="max-height: 480px; display: flex; flex-direction: column;">
+      <div class="modal-header">
+        <h3 class="modal-title">플레이리스트에 노래 추가</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="playlist-modal-list" style="overflow-y: auto; flex:1;"></div>
+    </div>
+  </div>
+
+  <!-- Shared Data & Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
